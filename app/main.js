@@ -132,7 +132,7 @@ ipcMain.handle("update-check", async (event) => {
     }
     return { state: newer(remote.version, current) ? "available" : "current", version: remote.version, current };
   } catch (e) {
-    return { error: "check" };
+    return { error: "check", detail: String((e && e.message) || e).replace(/[^\w .:-]/g, "").slice(0, 60) };
   }
 });
 

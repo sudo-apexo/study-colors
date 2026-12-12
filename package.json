@@ -1,0 +1,7 @@
+{
+  "name": "study-colors-update-pointer",
+  "_note": "Apps installed before the app/ folder existed look for their update info here. The real app is in app/. shell 4 tells them to reinstall once.",
+  "version": "1.19.0",
+  "private": true,
+  "shell": 4
+}

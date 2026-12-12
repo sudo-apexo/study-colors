@@ -46,7 +46,7 @@ ipcRenderer.invoke("update-info").catch(() => ({})).then((info) => {
     const run = async (auto) => {
       set("check", "Checking for updates\u2026", "Checking\u2026", true);
       const r = await ipcRenderer.invoke("update-check").catch(() => ({ error: "check" }));
-      if (r.error) return set("check", "Could not reach GitHub. Check your connection and tap again.", "Check for updates");
+      if (r.error) return set("check", "Could not reach GitHub" + (r.detail ? " (" + r.detail + ")" : "") + ". Check your connection and tap again.", "Check for updates");
       if (r.state === "reinstall") return set("check", "Version " + r.version + " needs a reinstall: run git pull then makepkg -si.", "Check for updates");
       if (r.state !== "available") return set("check", "You have the newest version.", "Check for updates");
       if (!auto) return set("install", "Version " + r.version + " is ready.", "Update now");
