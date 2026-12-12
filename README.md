@@ -77,6 +77,12 @@ study-colors/
 └── LICENSE               MIT
 ```
 
+## Privacy and legal
+
+Study Colors has no ads, no analytics, no tracking and no cookies. Subjects and settings stay on your device unless you choose to sign in, and then only your email (and name and photo if you use Google), plus your subjects, are stored in Google Firebase so they can sync. You can export your data and delete your account inside the app.
+
+The full texts are in [legal.html](legal.html) (published at https://sudo-apexo.github.io/study-colors/legal.html): privacy policy, terms of service, cookies and storage, refund policy (the app is free) and contact details.
+
 ## Licenses
 
 App code: MIT (`LICENSE`). Monocraft font: SIL Open Font License 1.1 (`licenses/OFL-Monocraft.txt`).

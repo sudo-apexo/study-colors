@@ -13,8 +13,9 @@ import {
   signInWithCredential,
   GoogleAuthProvider,
   signOut,
+  deleteUser,
 } from "firebase/auth";
-import { initializeFirestore, persistentLocalCache, doc, setDoc, onSnapshot } from "firebase/firestore";
+import { initializeFirestore, persistentLocalCache, doc, setDoc, deleteDoc, onSnapshot } from "firebase/firestore";
 
 var cfg = window.STUDY_FIREBASE_CONFIG || {};
 var REQUIRED = ["apiKey", "authDomain", "projectId", "appId"];
@@ -91,6 +92,16 @@ api.signInWithGoogleIdToken = function (idToken) {
 
 api.signOut = function () {
   return need() || signOut(auth).then(function () {}, function (e) { throw normalize(e); });
+};
+
+// Erase the account: first the saved subjects in the cloud, then the sign-in itself.
+// Firebase asks for a recent sign-in first; the error code auth/requires-recent-login is passed on.
+api.deleteAccount = function () {
+  var e0 = need();
+  if (e0) return e0;
+  var u = auth.currentUser;
+  if (!u) return Promise.reject({ code: "auth/no-user", message: "Not signed in" });
+  return deleteDoc(doc(db, "users", u.uid)).then(function () { return deleteUser(u); }).then(function () {}, function (e) { throw normalize(e); });
 };
 
 // One document per person: users/<uid>. Calls onData for every change, including our own writes.
