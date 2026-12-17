@@ -268,6 +268,12 @@ if (!gotLock) {
       win.focus();
     }
   });
-  app.whenReady().then(createWindow);
+  app.whenReady().then(() => {
+    // The page only ever needs desktop notifications (exam reminders): refuse every other permission.
+    const ses = require("electron").session.defaultSession;
+    ses.setPermissionRequestHandler((wc, permission, callback) => callback(permission === "notifications"));
+    ses.setPermissionCheckHandler((wc, permission) => permission === "notifications");
+    createWindow();
+  });
   app.on("window-all-closed", () => app.quit());
 }
